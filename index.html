@@ -1,358 +1,770 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Purwo Widodo - Web Developer</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purwo Widodo - Warehouse & Logistics Professional</title>
 
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Segoe UI", sans-serif;
-      }
-      body {
-        background: #0f172a;
-        color: #e2e8f0;
-        scroll-behavior: smooth;
-      }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
 
-      nav {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        background: rgba(15, 23, 42, 0.9);
-        backdrop-filter: blur(10px);
-        text-align: center;
-        padding: 12px;
-        z-index: 1000;
-      }
-      nav a {
-        color: #e2e8f0;
-        margin: 0 15px;
-        text-decoration: none;
-      }
-      nav a:hover {
-        color: #22c55e;
-      }
+        html {
+            scroll-behavior: smooth;
+        }
 
-      header {
-        text-align: center;
-        padding: 120px 20px 70px;
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        color: white;
-      }
-      .profile {
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        border: 4px solid white;
-        object-fit: cover;
-        margin-bottom: 10px;
-      }
-      .btn {
-        display: inline-block;
-        margin: 5px; /* Tambah margin dikit biar gak nempel */
-        padding: 10px 18px;
-        border-radius: 8px;
-        background: white;
-        color: #16a34a;
-        text-decoration: none;
-        font-weight: bold;
-        transition: 0.3s;
-      }
-      .btn:hover {
-        background: #f0f0f0;
-        transform: scale(1.05);
-      }
-      
-      /* TAMBAHAN STYLE UNTUK RESUME */
-      .btn-outline {
-        background: transparent;
-        color: white;
-        border: 2px solid white;
-      }
-      .resume-item {
-        margin-bottom: 15px;
-        border-left: 3px solid #22c55e;
-        padding-left: 15px;
-      }
-      .resume-item h4 {
-        color: #f8fafc;
-        margin-bottom: 2px;
-      }
-      .resume-item span {
-        color: #22c55e;
-        font-size: 0.9em;
-        font-weight: bold;
-      }
-      .resume-item p {
-        font-size: 0.95em;
-        margin-top: 5px;
-        color: #94a3b8;
-      }
+        body {
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
 
-      .container {
-        max-width: 1000px;
-        margin: auto;
-        padding: 20px;
-      }
-      .card {
-        background: #1e293b;
-        padding: 25px;
-        margin-bottom: 20px;
-        border-radius: 12px;
-        transition: 0.3s;
-      }
-      .card:hover {
-        transform: translateY(-6px);
-      }
-      h2 {
-        color: #22c55e;
-        margin-bottom: 10px;
-      }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 12px;
+            z-index: 1000;
+        }
 
-      .bar {
-        background: #334155;
-        height: 8px;
-        border-radius: 10px;
-        margin-bottom: 10px;
-      }
-      .fill {
-        background: #22c55e;
-        height: 100%;
-        border-radius: 10px;
-      }
+        nav a {
+            color: #e2e8f0;
+            margin: 0 15px;
+            text-decoration: none;
+        }
 
-      .slider {
-        position: relative;
-        overflow: hidden;
-        border-radius: 10px;
-      }
-      .slide {
-        display: none;
-      }
-      .slide img {
-        width: 100%;
-        border-radius: 10px;
-      }
-      .active {
-        display: block;
-      }
+        nav a:hover {
+            color: #22c55e;
+        }
 
-      .prev,
-      .next {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        padding: 8px 12px;
-        cursor: pointer;
-      }
-      .prev {
-        left: 10px;
-      }
-      .next {
-        right: 10px;
-      }
+        header {
+            text-align: center;
+            padding: 120px 20px 70px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+        }
 
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 10px;
-      }
-      .grid img {
-        width: 100%;
-        border-radius: 10px;
-        transition: 0.3s;
-      }
-      .grid img:hover {
-        transform: scale(1.03);
-      }
+        .profile {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
 
-      .wa {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-      }
-      .wa img {
-        width: 38px;
-      }
+        header h1 {
+            font-size: 36px;
+        }
 
-      footer {
-        text-align: center;
-        padding: 20px;
-        color: #94a3b8;
-        font-size: 14px;
-      }
+        header p {
+            margin: 5px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: white;
+            color: #16a34a;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #16a34a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            scroll-margin-top: 100px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            color: #22c55e;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            margin: 15px 0 10px;
+        }
+
+        .resume-item {
+            margin-bottom: 20px;
+            border-left: 3px solid #22c55e;
+            padding-left: 15px;
+        }
+
+        .resume-item h4 {
+            color: #f8fafc;
+        }
+
+        .resume-item span {
+            color: #22c55e;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .resume-item p {
+            margin-top: 5px;
+            color: #cbd5e1;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            color: #22c55e;
+            font-size: 30px;
+            margin: 0;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .skill {
+            background: #334155;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border-left: 3px solid #22c55e;
+            font-size: 14px;
+        }
+
+        .slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .slide {
+            display: none;
+        }
+
+        .slide img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .grid img {
+            width: 100%;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .grid img:hover {
+            transform: scale(1.03);
+        }
+
+        .contact a {
+            color: #22c55e;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .wa {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .wa img {
+            width: 45px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            nav a {
+                margin: 0 5px;
+                font-size: 13px;
+            }
+
+            header {
+                padding-top: 135px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
     </style>
-  </head>
+</head>
 
-  <body>
+<body>
+
+    <!-- NAVIGASI -->
+
     <nav>
-      <a href="#about">Tentang</a>
-      <a href="#resume">Resume</a> <a href="#skill">Skill</a>
-      <a href="#project">Project</a>
-      <a href="#design">Design</a>
-      <a href="#contact">Kontak</a>
+        <a href="#about">Tentang</a>
+        <a href="#resume">Pengalaman</a>
+        <a href="#skill">Keahlian</a>
+        <a href="#project">Project</a>
+        <a href="#design">Design</a>
+        <a href="#contact">Kontak</a>
     </nav>
 
+    <!-- PROFIL UTAMA -->
+
     <header>
-      <img src="foto.JPG" class="profile" />
-      <h1>Purwo Widodo</h1>
-      <p>Web Developer</p>
-      <p>📞 089526941360 | 📧 widodopurwo0712@gmail.com</p>
-      <a href="https://wa.me/6289526941360" class="btn">Hire Me</a>
-      <a href="https://bit.ly/3Qw0IYW" target="_blank" class="btn btn-outline">Download Resume</a>
+
+        <img src="foto.JPG" class="profile" alt="Purwo Widodo">
+
+        <h1>Purwo Widodo</h1>
+
+        <p><strong>Warehouse & Logistics Professional</strong></p>
+
+        <p>Certified Forklift Operator | Digital & IT Skills</p>
+
+        <p>8+ Tahun Pengalaman | SIO Forklift Aktif</p>
+
+        <p>
+            📞 089526941360 |
+            📧 widodopurwo0712@gmail.com
+        </p>
+
+        <a href="https://wa.me/6289526941360"
+           class="btn">
+            Hubungi Saya
+        </a>
+
+        <a href="https://bit.ly/4r1EpbM"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline">
+            Dokumen Pendukung
+        </a>
+
+        <a href="https://bit.ly/3Qw0IYW"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline">
+            Portofolio IT
+        </a>
+
     </header>
 
     <div class="container">
-      <div class="card" id="about">
-        <h2>Tentang Saya</h2>
-        <p>
-          Mahasiswa Teknologi Informasi semester 5 yang fokus pada pengembangan
-          web. Berpengalaman membangun sistem berbasis PHP & MySQL dengan fitur
-          transaksi, konfirmasi pembayaran, dan generate invoice otomatis. Memiliki sertifikasi resmi BNSP sebagai Junior Network Administrator.
-        </p>
-      </div>
 
-      <div class="card" id="resume">
-        <h2>Pengalaman & Pendidikan</h2>
-        
-        <h3 style="color: #e2e8f0; margin: 15px 0 10px 0;">Pendidikan</h3>
-        <div class="resume-item">
-          <h4>Universitas Bina Sarana Informatika</h4>
-          <span>2024 - Sekarang</span>
-          <p>S1 Teknologi Informasi - Semester 5 (IPK Aktif)</p>
-        </div>
-        <div class="resume-item">
-          <h4>SMK Muhammadiyah Belik, Pemalang</h4>
-          <span>Lulus 2016</span>
-          <p>Teknik Kendaraan Ringan</p>
-        </div>
+        <!-- TENTANG SAYA -->
 
-        <h3 style="color: #e2e8f0; margin: 20px 0 10px 0;">Sertifikasi</h3>
-        <div class="resume-item">
-          <h4>Junior Network Administrator</h4>
-          <span>BNSP Indonesia (2025)</span>
-          <p>Sertifikasi kompetensi dalam mengelola jaringan komputer, konfigurasi perangkat, dan keamanan jaringan dasar.</p>
-        </div>
+        <div class="card" id="about">
 
-        <h3 style="color: #e2e8f0; margin: 20px 0 10px 0;">Pengalaman Profesional</h3>
-        <div class="resume-item">
-          <h4>Driver Forklift / Warehouse Operator</h4>
-          <span>8 Tahun Pengalaman Kerja</span>
-          <p>Bekerja di berbagai perusahaan manufaktur besar (PT Nidec, PT Hyundai Glovis) dengan tingkat kedisiplinan dan tanggung jawab tinggi.</p>
-        </div>
-      </div>
+            <h2>Tentang Saya</h2>
 
-      <div class="card" id="skill">
-        <h2>Skill</h2>
-        <p>HTML</p>
-        <div class="bar"><div class="fill" style="width: 90%"></div></div>
-        <p>CSS</p>
-        <div class="bar"><div class="fill" style="width: 85%"></div></div>
-        <p>JavaScript</p>
-        <div class="bar"><div class="fill" style="width: 75%"></div></div>
-        <p>PHP (Native)</p>
-        <div class="bar"><div class="fill" style="width: 80%"></div></div>
-        <p>MySQL</p>
-        <div class="bar"><div class="fill" style="width: 80%"></div></div>
-        <p>Networking (Mikrotik)</p>
-        <div class="bar"><div class="fill" style="width: 70%"></div></div>
-      </div>
+            <p>
+                Tenaga profesional di bidang Warehouse dan Logistik
+                dengan pengalaman lebih dari 8 tahun di industri
+                manufaktur multinasional.
+            </p>
 
-      <div class="card" id="project">
-        <h2>Project Unggulan</h2>
+            <br>
 
-        <div class="slider">
-          <div class="slide active"><img src="gambar/dashboard.png" /></div>
-          <div class="slide"><img src="gambar/rental.png" /></div>
-          <div class="slide"><img src="gambar/konfirmasi.png" /></div>
-          <div class="slide"><img src="gambar/invoice.png" /></div>
+            <p>
+                Berpengalaman dalam pengoperasian Forklift Reach Truck
+                dan Counterbalance, Material Handling, Inventory Control,
+                Stock Opname, Loading dan Unloading, serta persiapan
+                pengiriman barang dengan penerapan sistem FIFO,
+                K3, dan SOP perusahaan.
+            </p>
 
-          <button class="prev" onclick="prevSlide()">❮</button>
-          <button class="next" onclick="nextSlide()">❯</button>
+            <br>
+
+            <p>
+                Memiliki SIO Forklift aktif dari Kemnaker RI serta
+                kemampuan tambahan dalam bidang teknologi informasi,
+                pengembangan website, database, dan jaringan komputer.
+            </p>
+
+            <br>
+
+            <p>
+                Disiplin, bertanggung jawab, adaptif, mampu bekerja
+                secara individu maupun tim, serta mengutamakan
+                keselamatan dan pencapaian target perusahaan.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat-box">
+                    <h3>8+</h3>
+                    <p>Tahun Pengalaman</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3>5</h3>
+                    <p>Perusahaan Manufaktur</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3>2027</h3>
+                    <p>Masa Berlaku SIO</p>
+                </div>
+
+            </div>
+
         </div>
 
-        <h3 style="margin-top: 15px">Sistem Rental Mobil</h3>
+        <!-- PENGALAMAN KERJA -->
 
-        <p>
-          Sistem berbasis web menggunakan PHP Native dan MySQL dengan fitur
-          manajemen kendaraan, transaksi rental, konfirmasi pembayaran, serta
-          generate dan cetak invoice otomatis.
-        </p>
+        <div class="card" id="resume">
 
-        <a
-          href="https://drive.google.com/open?id=1VpjyCn94wrwV1IIvn1eilnvRXjauzVUu"
-          target="_blank"
-          class="btn"
-        >
-          Lihat Detail
-        </a>
-      </div>
+            <h2>Pengalaman Profesional</h2>
 
-      <div class="card" id="design">
-        <h2>UI/UX Design</h2>
+            <div class="resume-item">
+                <h4>PT Maxxis International Indonesia</h4>
+                <span>Warehouse & Forklift Operator</span>
+            </div>
 
-        <div class="grid">
-          <img src="gambar/figma1.png" />
-          <img src="gambar/figma2.png" />
-          <img src="gambar/figma3.png" />
-          <img src="gambar/figma4.png" />
-          <img src="gambar/figma5.png" />
+            <div class="resume-item">
+                <h4>PT Hyundai Glovis Indonesia International</h4>
+                <span>Warehouse & Forklift Operator</span>
+            </div>
+
+            <div class="resume-item">
+                <h4>PT Nidec Sankyo Precision Indonesia</h4>
+                <span>Warehouse & Forklift Operator</span>
+            </div>
+
+            <div class="resume-item">
+                <h4>PT Sansyu Precision Indonesia</h4>
+                <span>Warehouse & Forklift Operator</span>
+            </div>
+
+            <div class="resume-item">
+                <h4>PT Indonesia TRC Industry</h4>
+                <span>Operator Produksi</span>
+            </div>
+
+            <h3>Kompetensi dan Tanggung Jawab</h3>
+
+            <div class="resume-item">
+                <p>• Pengoperasian Forklift Reach Truck dan Counterbalance.</p>
+                <p>• Loading dan Unloading material.</p>
+                <p>• Inventory Control dan Stock Opname.</p>
+                <p>• Preparation Part Delivery.</p>
+                <p>• Penerapan sistem FIFO.</p>
+                <p>• Material Handling dan penataan barang.</p>
+                <p>• Penerapan K3 dan SOP perusahaan.</p>
+            </div>
+
+            <!-- PENDIDIKAN -->
+
+            <h2>Pendidikan</h2>
+
+            <div class="resume-item">
+
+                <h4>SMK Muhammadiyah Belik, Pemalang</h4>
+
+                <span>Lulus 2016</span>
+
+                <p>Teknik Kendaraan Ringan (TKR)</p>
+
+            </div>
+
+            <!-- SERTIFIKASI -->
+
+            <h2>Lisensi & Sertifikasi</h2>
+
+            <div class="resume-item">
+
+                <h4>Surat Izin Operator (SIO) Forklift</h4>
+
+                <span>Kemnaker Republik Indonesia</span>
+
+                <p>Reach Truck dan Counterbalance.</p>
+
+                <p>Masa berlaku hingga 2 Juni 2027.</p>
+
+            </div>
+
+            <div class="resume-item">
+
+                <h4>Pelatihan K3 Pesawat Angkat dan Angkut</h4>
+
+                <p>
+                    Keselamatan kerja dan pengoperasian
+                    peralatan angkat angkut.
+                </p>
+
+            </div>
+
+            <div class="resume-item">
+
+                <h4>Junior Network Administrator</h4>
+
+                <span>BNSP Indonesia (2025)</span>
+
+                <p>
+                    Sertifikasi kompetensi jaringan komputer,
+                    konfigurasi perangkat jaringan,
+                    dan keamanan jaringan dasar.
+                </p>
+
+            </div>
+
         </div>
 
-        <h3 style="margin-top: 15px">Desain Mobile GPS Track</h3>
+        <!-- KEAHLIAN -->
 
-        <p>
-          Mendesain prototype menggunakan Figma dengan fokus UI modern,
-          user-friendly, dan alur navigasi yang jelas.
-        </p>
+        <div class="card" id="skill">
 
-        <a
-          href="https://www.figma.com/proto/EIgR627MqdpVlOvH3qDteE/Untitled"
-          target="_blank"
-          class="btn"
-        >
-          Lihat Detail
-        </a>
-      </div>
+            <h2>Keahlian Profesional</h2>
 
-      <div class="card" id="contact">
-        <h2>Kontak</h2>
-        <p>WhatsApp: 089526941360</p>
-        <p>LinkedIn: <a href="https://linkedin.com/in/purwowidodo" style="color: white;">Purwo Widodo</a></p>
-        <p>GitHub: <a href="https://github.com/widodopurwo0712-spec" style="color: white;">widodopurwo0712-spec</a></p>
-      </div>
+            <h3>Warehouse & Logistics</h3>
+
+            <div class="skills">
+
+                <div class="skill">Forklift Reach Truck</div>
+
+                <div class="skill">Forklift Counterbalance</div>
+
+                <div class="skill">Warehouse Operations</div>
+
+                <div class="skill">Inventory Control</div>
+
+                <div class="skill">Stock Opname</div>
+
+                <div class="skill">Material Handling</div>
+
+                <div class="skill">Loading & Unloading</div>
+
+                <div class="skill">FIFO</div>
+
+                <div class="skill">Picking & Packing</div>
+
+                <div class="skill">Preparation Part Delivery</div>
+
+                <div class="skill">K3 & SOP</div>
+
+            </div>
+
+            <h3>Digital & IT Skills</h3>
+
+            <div class="skills">
+
+                <div class="skill">HTML</div>
+
+                <div class="skill">CSS</div>
+
+                <div class="skill">JavaScript</div>
+
+                <div class="skill">PHP</div>
+
+                <div class="skill">Laravel</div>
+
+                <div class="skill">MySQL</div>
+
+                <div class="skill">MikroTik</div>
+
+                <div class="skill">Cisco Packet Tracer</div>
+
+                <div class="skill">Git & GitHub</div>
+
+                <div class="skill">Figma</div>
+
+            </div>
+
+        </div>
+
+        <!-- PORTOFOLIO PROJECT -->
+
+        <div class="card" id="project">
+
+            <h2>Portofolio Teknologi</h2>
+
+            <div class="slider">
+
+                <div class="slide active">
+                    <img src="gambar/dashboard.png" alt="Dashboard">
+                </div>
+
+                <div class="slide">
+                    <img src="gambar/rental.png" alt="Rental">
+                </div>
+
+                <div class="slide">
+                    <img src="gambar/konfirmasi.png" alt="Konfirmasi">
+                </div>
+
+                <div class="slide">
+                    <img src="gambar/invoice.png" alt="Invoice">
+                </div>
+
+                <button class="prev"
+                        onclick="prevSlide()"
+                        aria-label="Gambar sebelumnya">❮</button>
+
+                <button class="next"
+                        onclick="nextSlide()"
+                        aria-label="Gambar berikutnya">❯</button>
+
+            </div>
+
+            <h3>Sistem Informasi Manajemen Rental Mobil</h3>
+
+            <p>
+                Sistem berbasis website menggunakan PHP dan MySQL
+                dengan fitur manajemen kendaraan, transaksi rental,
+                pengelolaan pelanggan, konfirmasi pembayaran,
+                serta pembuatan dan pencetakan invoice otomatis.
+            </p>
+
+            <a href="https://drive.google.com/open?id=1VpjyCn94wrwV1IIvn1eilnvRXjauzVUu"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+
+                Lihat Detail Project
+
+            </a>
+
+        </div>
+
+        <!-- UI UX DESIGN -->
+
+        <div class="card" id="design">
+
+            <h2>UI/UX Design</h2>
+
+            <div class="grid">
+
+                <img src="gambar/figma1.png" alt="Desain 1">
+
+                <img src="gambar/figma2.png" alt="Desain 2">
+
+                <img src="gambar/figma3.png" alt="Desain 3">
+
+                <img src="gambar/figma4.png" alt="Desain 4">
+
+                <img src="gambar/figma5.png" alt="Desain 5">
+
+            </div>
+
+            <h3>Desain Mobile GPS Track</h3>
+
+            <p>
+                Perancangan prototype aplikasi mobile menggunakan
+                Figma dengan fokus pada tampilan modern,
+                kemudahan penggunaan, dan navigasi yang jelas.
+            </p>
+
+            <a href="https://www.figma.com/proto/EIgR627MqdpVlOvH3qDteE/Untitled"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+
+                Lihat Desain
+
+            </a>
+
+        </div>
+
+        <!-- KONTAK -->
+
+        <div class="card contact" id="contact">
+
+            <h2>Kontak Profesional</h2>
+
+            <p>
+                WhatsApp:
+                <a href="https://wa.me/6289526941360">
+                    089526941360
+                </a>
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:widodopurwo0712@gmail.com">
+                    widodopurwo0712@gmail.com
+                </a>
+            </p>
+
+            <p>
+                LinkedIn:
+                <a href="https://linkedin.com/in/purwowidodo"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Purwo Widodo
+                </a>
+            </p>
+
+            <p>
+                GitHub:
+                <a href="https://github.com/widodopurwo0712-spec"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    widodopurwo0712-spec
+                </a>
+            </p>
+
+            <p>
+                Dokumen Pendukung:
+                <a href="https://bit.ly/4r1EpbM"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Lihat Dokumen
+                </a>
+            </p>
+
+        </div>
+
     </div>
 
+    <!-- TOMBOL WHATSAPP -->
+
     <a href="https://wa.me/6289526941360" class="wa">
-      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" />
+
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+             alt="WhatsApp">
+
     </a>
 
-    <footer>© 2026 Purwo Widodo</footer>
+    <footer>
+
+        © 2026 Purwo Widodo | Professional Portfolio
+
+    </footer>
+
+    <!-- JAVASCRIPT SLIDER -->
 
     <script>
-      let index = 0;
-      const slides = document.querySelectorAll(".slide");
 
-      function show(i) {
-        slides.forEach((s) => s.classList.remove("active"));
-        slides[i].classList.add("active");
-      }
-      function nextSlide() {
-        index = (index + 1) % slides.length;
-        show(index);
-      }
-      function prevSlide() {
-        index = (index - 1 + slides.length) % slides.length;
-        show(index);
-      }
-      setInterval(nextSlide, 3000);
+        let index = 0;
+
+        const slides = document.querySelectorAll(".slide");
+
+        function show(i) {
+
+            slides.forEach((slide) => {
+                slide.classList.remove("active");
+            });
+
+            slides[i].classList.add("active");
+
+        }
+
+        function nextSlide() {
+
+            index = (index + 1) % slides.length;
+
+            show(index);
+
+        }
+
+        function prevSlide() {
+
+            index = (index - 1 + slides.length) % slides.length;
+
+            show(index);
+
+        }
+
+        setInterval(nextSlide, 3000);
+
     </script>
-  </body>
+
+</body>
 </html>
