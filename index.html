@@ -289,6 +289,37 @@
             .card {
                 padding: 18px;
             }
+            /* KETERSEDIAAN KERJA */
+
+.availability-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.availability-item {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 3px solid #22c55e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.availability-item span {
+    color: #22c55e;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.availability-item:hover {
+    background: #334155;
+    transform: translateY(-3px);
+}
         }
     </style>
 </head>
@@ -300,6 +331,7 @@
     <nav>
         <a href="#about">Tentang</a>
         <a href="#resume">Pengalaman</a>
+        <a href="#availability">Ketersediaan</a>
         <a href="#skill">Keahlian</a>
         <a href="#project">Project</a>
         <a href="#design">Design</a>
@@ -328,6 +360,12 @@
       <a href="https://wa.me/6289526941360"
    class="btn">
     Hubungi Saya
+</a>
+
+<a href="CV_Purwo_Widodo.pdf"
+   download
+   class="btn">
+    Download CV
 </a>
 
 <a href="https://bit.ly/4r1EpbM"
@@ -517,11 +555,58 @@
             </div>
 
         </div>
+    <!-- KETERSEDIAAN KERJA -->
+
+<div class="card" id="availability">
+
+    <h2>Ketersediaan Kerja</h2>
+
+    <p>
+        Terbuka terhadap kesempatan karier di bidang
+        Warehouse, Logistics, Forklift Operator,
+        Inventory Control, dan Material Handling.
+    </p>
+
+    <div class="availability-grid">
+
+        <div class="availability-item">
+            <span>✓</span>
+            Bersedia Bekerja Shift
+        </div>
+
+        <div class="availability-item">
+            <span>✓</span>
+            Bersedia Bekerja Lembur
+        </div>
+
+        <div class="availability-item">
+            <span>✓</span>
+            Siap Bergabung Segera
+        </div>
+
+        <div class="availability-item">
+            <span>✓</span>
+            SIO Forklift Aktif
+        </div>
+
+        <div class="availability-item">
+            <span>✓</span>
+            Berorientasi pada Target Kerja
+        </div>
+
+        <div class="availability-item">
+            <span>✓</span>
+            Mengutamakan K3 dan SOP
+        </div>
+
+    </div>
+
+</div>
 
         <!-- KEAHLIAN -->
 
         <div class="card" id="skill">
-
+           
             <h2>Keahlian Profesional</h2>
 
             <h3>Warehouse & Logistics</h3>
